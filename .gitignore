@@ -1,0 +1,6 @@
+# textos e imagens dos projetos censurados: nunca publicar
+privado/
+
+# material da marca, não faz parte do site
+marca/
+.claude/
