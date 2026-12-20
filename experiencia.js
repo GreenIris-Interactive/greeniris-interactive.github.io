@@ -100,7 +100,7 @@
 
   /* ---- clique em qualquer lugar: uma onda de luz, e a pupila dilata ---- */
   document.addEventListener("click", (e) => {
-    if (e.target.closest("a, button, iframe") || String(getSelection())) return;
+    if (e.target.closest("a, button, .idioma, iframe") || String(getSelection())) return;
     if (!calmo) {
       if (m) m.explodir(e.clientX, e.clientY);
       dispatchEvent(new CustomEvent("onda", { detail: { x: e.clientX, y: e.clientY } }));
@@ -119,20 +119,24 @@
   }
   /* o ambiente tem 24 s; outro entra 4 s antes do fim, então nunca corta */
   const ambiente = () => { tocar("ambiente", 0.7); relogio = setTimeout(ambiente, 20000); };
+  function rotulo() {
+    botao.title = ligado ? tr("Desligar o som") : tr("Ligar o som");
+    botao.setAttribute("aria-label", botao.title);
+  }
   function som(sim) {
     ligado = sim;
     botao.setAttribute("aria-pressed", sim);
-    botao.title = sim ? "Desligar o som" : "Ligar o som";
-    botao.setAttribute("aria-label", botao.title);
+    rotulo();
     clearTimeout(relogio);
     if (sim) { tocar("assinatura", 0.9); relogio = setTimeout(ambiente, 1200); }
     else { vozes.forEach((a) => a.pause()); vozes.clear(); }
   }
   if (botao && m) {
     botao.addEventListener("click", () => som(!ligado));
+    addEventListener("idioma", rotulo);
     document.addEventListener("visibilitychange", () => { if (document.hidden && ligado) som(false); });
   }
-  addEventListener("tema", () => { if (m) setTimeout(medir, 60); });
+  for (const troca of ["tema", "idioma"]) addEventListener(troca, () => { if (m) setTimeout(medir, 60); });
 
   if (m) {
     medir();

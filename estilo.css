@@ -32,6 +32,10 @@ h1, h2, h3, .marca, .tabela {
   font-family: "Jersey 10", Archivo, sans-serif; font-weight: 400; line-height: .9;
   text-wrap: balance;
 }
+/* a Jersey 10 não tem russo, japonês nem chinês: entra a fonte do sistema, em negrito para ter peso de título */
+:root:is(:lang(ru), :lang(ja), :lang(zh)) :is(h1, h2, h3, .tabela) { font-weight: 700; font-synthesis: none; }
+:root:is(:lang(ru), :lang(ja), :lang(zh)) .tabela li { line-height: 1.1; }
+:root:not(:lang(pt)) .abertura .frase { text-wrap: balance; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 canvas { image-rendering: pixelated; max-width: none; }
 a { color: inherit; }
@@ -56,6 +60,34 @@ img, iframe { max-width: 100%; }
 }
 .icone:hover, .icone[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--fundo); }
 .icone svg { width: 22px; height: 22px; fill: currentColor; shape-rendering: crispEdges; }
+.icones { display: contents; }
+/* lista de idiomas: abre em degraus, como pixel, e uma íris marca o atual */
+.idioma { position: relative; }
+.icone[aria-expanded="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--fundo); }
+.idiomas {
+  position: absolute; top: calc(100% + .5rem); right: 0; z-index: 3; width: 14.5rem; padding: .35rem;
+  background: var(--cartao); border: 2px solid var(--verde);
+  box-shadow: 6px 6px 0 var(--fundo), 6px 6px 0 2px var(--borda);
+  animation: abrir-idiomas .18s steps(5);
+}
+@keyframes abrir-idiomas { from { clip-path: inset(0 -10px 100% 0); } to { clip-path: inset(0 -10px -10px 0); } }
+.idiomas button {
+  display: flex; align-items: center; gap: .8rem; width: 100%; min-height: 2.75rem; padding: 0 .75rem;
+  border: 0; background: none; color: var(--tinta); cursor: pointer; text-align: left;
+  font: 400 1.5rem/1 "Jersey 10", Archivo, sans-serif;
+}
+.idiomas button:is(:lang(ru), :lang(ja), :lang(zh)) { font-size: 1.1rem; font-weight: 600; }
+.idiomas button::before {   /* olho fechado: um traço. No atual, a íris aberta */
+  content: ""; flex: none; width: 14px; height: 14px;
+  background: linear-gradient(var(--borda), var(--borda)) 50% 50% / 14px 2px no-repeat;
+}
+.idiomas button:is(:hover, :focus-visible) { background: conic-gradient(var(--trama) 25%, transparent 0) 0 0 / 4px 4px; color: var(--verde); }
+.idiomas button:focus-visible { outline-offset: -3px; }
+.idiomas button[aria-current="true"] { color: var(--verde); }
+.idiomas button[aria-current="true"]::before {
+  background: linear-gradient(var(--cartao), var(--cartao)) 50% 50% / 6px 6px no-repeat, var(--verde);
+  clip-path: polygon(4px 0, 10px 0, 10px 2px, 12px 2px, 12px 4px, 14px 4px, 14px 10px, 12px 10px, 12px 12px, 10px 12px, 10px 14px, 4px 14px, 4px 12px, 2px 12px, 2px 10px, 0 10px, 0 4px, 2px 4px, 2px 2px, 4px 2px);
+}
 :root[data-tema="claro"] .sol, :root:not([data-tema="claro"]) .lua { display: none; }
 
 /* abertura: a página é o branco do olho */
@@ -112,13 +144,13 @@ h2 { font-size: clamp(3.4rem, 8vw, 6.5rem); margin-bottom: clamp(1.75rem, 4vw, 3
 .sobre { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .sobre h2 { margin-bottom: 1.25rem; }
 .sobre .fala { max-width: 32rem; font-size: 1.2rem; }
-.tabela { text-align: center; text-transform: uppercase; letter-spacing: .1em; container-type: inline-size; }
-.tabela li { line-height: .95; margin-right: -.1em; }
-.tabela li:nth-child(1) { font-size: 37cqi; }
-.tabela li:nth-child(2) { font-size: 25cqi; }
-.tabela li:nth-child(3) { font-size: 16cqi; }
-.tabela li:nth-child(4) { font-size: 10.5cqi; }
-.tabela li:nth-child(5) { font-size: 7cqi; }
+.tabela { line-height: .95; text-align: center; text-transform: uppercase; letter-spacing: .1em; container-type: inline-size; }
+.tabela li { margin-right: -.1em; white-space: nowrap; }
+.tabela li:nth-child(1) { font-size: calc(37cqi * var(--cabe, 1)); }
+.tabela li:nth-child(2) { font-size: calc(25cqi * var(--cabe, 1)); }
+.tabela li:nth-child(3) { font-size: calc(16cqi * var(--cabe, 1)); }
+.tabela li:nth-child(4) { font-size: calc(10.5cqi * var(--cabe, 1)); }
+.tabela li:nth-child(5) { font-size: calc(7cqi * var(--cabe, 1)); }
 
 .faixa { position: relative; height: 240px; margin-top: clamp(3rem, 8vw, 6rem); overflow: hidden; }
 .escuro { background: #050a07; color: #e9f0e6; }
@@ -144,11 +176,12 @@ footer:not(.escuro) { color: var(--tinta-2); }
   .abertura .frase, .abertura .descer { position: static; justify-self: start; margin: 1.5rem var(--margem) 0; }
   .abertura .frase { max-width: 20rem; }
   .topo nav { gap: .9rem; }
+  .icones { display: flex; gap: .6rem; position: absolute; top: 4.75rem; right: var(--margem); }   /* os três botões não cabem ao lado dos links */
   #lista-projetos, .sobre { grid-template-columns: minmax(0, 1fr); }
   .projeto .moldura { aspect-ratio: 16 / 10; }
   .moldura.larga { aspect-ratio: 16 / 10; height: auto; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .botao { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .botao { transition: none; } .idiomas { animation: none; } }
 
 /* ---- a viagem (com a caverna atrás de tudo, nos dois modos) ---- */
 #cena { position: fixed; left: 0; top: 0; z-index: 0; display: none; pointer-events: none; }

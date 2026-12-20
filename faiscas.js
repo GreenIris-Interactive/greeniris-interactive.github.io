@@ -7,7 +7,8 @@
 window.criarFaiscas = function (cena) {
   const cartoes = [...document.querySelectorAll(".projeto")].map((n, i) => ({ n, cores: coresDe(PROJETOS[i].cor) }));
   if (!cartoes.length) return null;
-  const textoFrase = typeof FRASE === "string" ? FRASE : "";      /* sem erro se o navegador ainda tiver o projetos.js antigo */
+  const original = typeof FRASE === "string" ? FRASE : "";        /* sem erro se o navegador ainda tiver o projetos.js antigo */
+  let textoFrase = tr(original);
   const tela = document.createElement("canvas"), ctx = tela.getContext("2d"), verde = coresDe("verde");
   tela.className = "faiscas"; tela.setAttribute("aria-hidden", "true");
   cena.after(tela);
@@ -21,16 +22,21 @@ window.criarFaiscas = function (cena) {
 
   /* ---- a frase: cada quadradinho das letras é um ponto ---- */
   let letras = [], caixaFrase = null;
-  if (textoFrase) document.querySelector(".mergulho").after(Object.assign(document.createElement("p"), { className: "so-leitor", textContent: textoFrase }));
+  if (original) {
+    const leitor = Object.assign(document.createElement("p"), { className: "so-leitor" });
+    leitor.append(trTexto(original));
+    document.querySelector(".mergulho").after(leitor);
+  }
   function escreverFrase() {
     letras = []; caixaFrase = null;
     if (!textoFrase || !L) return;
     const t = document.createElement("canvas"), x = t.getContext("2d", { willReadFrequently: true });
-    const fonte = (k) => { x.font = `${10 * k}px "Jersey 10", monospace`; };           /* a fonte é de pixel: só múltiplos de 10 ficam nítidos */
+    const peso = /[^\u0000-\u024f]/.test(textoFrase) ? "bold " : "";                  /* russo, japonês e chinês usam a fonte do sistema */
+    const fonte = (k) => { x.font = `${peso}${10 * k}px "Jersey 10", monospace`; };    /* a fonte é de pixel: só múltiplos de 10 ficam nítidos */
     fonte(1);
     let linhas = [textoFrase], larg1 = x.measureText(textoFrase).width;
     let k = Math.max(Math.min(3, Math.floor((L * 0.84) / larg1)), Math.min(8, Math.floor((L * 0.6) / larg1)));   /* frase curta fica grande */
-    if (k < 2) {                                                                        /* tela estreita: duas linhas */
+    if (k < 2 && textoFrase.includes(" ")) {                                                                        /* tela estreita: duas linhas */
       const p = textoFrase.split(" "), m = Math.ceil(p.length / 2);
       linhas = [p.slice(0, m).join(" "), p.slice(m).join(" ")];
       k = Math.max(1, Math.min(3, Math.floor((L * 0.88) / Math.max(...linhas.map((l) => x.measureText(l).width)))));
@@ -47,7 +53,9 @@ window.criarFaiscas = function (cena) {
     }
     caixaFrase = { left: x0 * c, right: x1 * c, top: topo * c, bottom: (topo + B) * c };
   }
-  document.fonts.load('20px "Jersey 10"', textoFrase || "A").then(escreverFrase, () => {});
+  const prepararFrase = () => document.fonts.load('20px "Jersey 10"', textoFrase || "A").then(escreverFrase, () => {});
+  prepararFrase();
+  addEventListener("idioma", () => { textoFrase = tr(original); prepararFrase(); });
   /* f vai de 0 a 1 na rolagem: os pontos vêm do fundo, formam a frase, param, e passam por quem olha */
   function pintarFrase(f, claro) {
     const vem = f / 0.36, vai = (f - 0.68) / 0.32;

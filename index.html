@@ -6,9 +6,9 @@
 <!-- site ainda não lançado: buscadores não devem listar. No lançamento, apague a linha abaixo -->
 <meta name="robots" content="noindex, nofollow">
 <title>Green Iris Interactive</title>
-<meta name="description" content="Green Iris Interactive: todos os meus projetos solo, num lugar só.">
+<meta name="description" content="Green Iris Interactive: all my solo projects, in one place.">
 <meta property="og:title" content="Green Iris Interactive">
-<meta property="og:description" content="Todos os meus projetos solo, num lugar só.">
+<meta property="og:description" content="All my solo projects, in one place.">
 <link rel="canonical" href="https://greeniris-interactive.github.io/">
 <meta property="og:url" content="https://greeniris-interactive.github.io/">
 <meta property="og:image" content="https://greeniris-interactive.github.io/imagens/compartilhar.png">
@@ -23,6 +23,8 @@
   try { if (localStorage.getItem("tema") === "claro") document.documentElement.dataset.tema = "claro"; } catch {}
 </script>
 <link rel="stylesheet" href="estilo.css">
+<script src="traducoes.js"></script>
+<script src="idiomas.js"></script>
 </head>
 <body>
 <canvas id="cena" aria-hidden="true"></canvas>
@@ -31,6 +33,10 @@
     <a href="#projetos">Projetos</a>
     <a href="#sobre">Sobre</a>
     <a href="#fale">Contato</a>
+    <div class="icones">
+    <div class="idioma"><button id="idioma" class="icone" type="button" aria-expanded="false" aria-label="Idioma" title="Idioma">
+      <svg viewBox="0 0 11 11" aria-hidden="true"><path fill-rule="evenodd" d="M3 0h5v1H3zM2 1h1v1H2zM8 1h1v1H8zM1 2h1v1H1zM9 2h1v1H9zM0 3h1v5H0zM10 3h1v5h-1zM1 8h1v1H1zM9 8h1v1H9zM2 9h1v1H2zM8 9h1v1H8zM3 10h5v1H3zM5 1h1v9H5zM1 5h4v1H1zM6 5h4v1H6zM4 1h1v1H4zM6 1h1v1H6zM3 2h1v7H3zM7 2h1v7H7zM4 9h1v1H4zM6 9h1v1H6z"/></svg>
+    </button></div>
     <button id="som" class="icone" type="button" aria-pressed="false" aria-label="Ligar o som" title="Ligar o som">
       <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M0 4h2v3H0zM2 3h1v5H2zM3 2h1v7H3zM4 1h1v9H4z"/><path class="ondas" d="M6 4h1v3H6zM8 2h1v7H8zM10 1h1v9h-1z"/><path class="mudo" d="M7 3h1v1H7zM8 4h1v1H8zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7zM10 4h1v1h-1zM10 6h1v1h-1z" /></svg>
     </button>
@@ -38,6 +44,7 @@
       <svg class="sol" viewBox="0 0 11 11" aria-hidden="true"><path d="M5 0h1v2H5zM5 9h1v2H5zM0 5h2v1H0zM9 5h2v1H9zM1 1h1v1H1zM2 2h1v1H2zM9 1h1v1H9zM8 2h1v1H8zM1 9h1v1H1zM2 8h1v1H2zM9 9h1v1H9zM8 8h1v1H8zM4 3h3v1H4zM3 4h5v3H3zM4 7h3v1H4z"/></svg>
       <svg class="lua" viewBox="0 0 11 11" aria-hidden="true"><path d="M4 0h3v1H6v1H5v4h1v1h1v1h3v1H9v1H8v1H3v-1H2V9H1V8H0V3h1V2h1V1h2z"/></svg>
     </button>
+    </div>
   </nav>
 </header>
 <main>
@@ -74,7 +81,8 @@
   </section>
 </main>
 <footer class="escuro"><p>Green Iris Interactive</p></footer>
-<noscript><p style="padding:1rem">Ative o JavaScript para ver os projetos.</p></noscript>
+<noscript><p style="padding:1rem">Turn on JavaScript to see the projects.</p></noscript>
+<script>traduzirPagina();</script>
 <script src="projetos.js"></script>
 <script src="iris.js"></script>
 <script src="site.js"></script>

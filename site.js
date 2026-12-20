@@ -11,7 +11,7 @@
     for (const { nome, url } of links || []) {
       ul.append(el("li", {}, url
         ? el("a", { className: "botao", href: url, ...(url.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) }, nome)
-        : el("span", { className: "botao espera" }, nome + ", em breve")));
+        : el("span", { className: "botao espera" }, trTexto("{nome}, em breve", { nome }))));
     }
     return ul;
   }
@@ -34,14 +34,14 @@
     return { no, iris };
   }
 
-  const meta = (p) => el("p", { className: "meta" }, el("span", {}, p.tipo), el("span", { className: "status" }, p.status));
+  const meta = (p) => el("p", { className: "meta" }, el("span", {}, trTexto(p.tipo)), el("span", { className: "status" }, trTexto(p.status)));
 
   /* modo escuro (padrão) e claro; a escolha fica guardada no navegador de quem visita */
   const raiz = document.documentElement;
   const escuro = () => raiz.dataset.tema !== "claro";
   const botaoTema = document.getElementById("tema");
   function aplicarTema() {
-    const nome = escuro() ? "Mudar para o modo claro" : "Mudar para o modo escuro";
+    const nome = escuro() ? tr("Mudar para o modo claro") : tr("Mudar para o modo escuro");
     botaoTema.setAttribute("aria-label", nome);
     botaoTema.title = nome;
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(raiz).getPropertyValue("--fundo").trim();
@@ -54,6 +54,7 @@
     dispatchEvent(new Event("tema"));
   });
   aplicarTema();
+  addEventListener("idioma", aplicarTema);
 
   const contato = document.getElementById("lista-contato");
   if (contato) contato.replaceWith(botoes(CONTATO));
@@ -68,7 +69,7 @@
           c.no,
           el("div", { className: "dados" },
             el("h3", {}, p.titulo),
-            el("p", { className: "so-leitor" }, "As outras informações deste projeto estão censuradas."),
+            el("p", { className: "so-leitor" }, trTexto("As outras informações deste projeto estão censuradas.")),
             tarjas("curta", 34, 22),
             tarjas("", 88, 96, 61))));
         continue;
@@ -78,7 +79,7 @@
         el("div", { className: "dados" },
           el("h3", {}, el("a", { href: "projeto.html?p=" + encodeURIComponent(p.id) }, p.titulo)),
           meta(p),
-          el("p", { className: "resumo" }, p.resumo),
+          el("p", { className: "resumo" }, trTexto(p.resumo)),
           botoes(p.links)));
       if (c.iris) {
         art.addEventListener("pointerenter", () => c.iris.mirar({ p: 0.17 }));
@@ -91,24 +92,42 @@
   const pagina = document.getElementById("pagina-projeto");
   if (pagina) {
     const p = PROJETOS.find((x) => !x.censurado && x.id === new URLSearchParams(location.search).get("p"));
+    const titulo = () => { document.title = (p ? p.titulo : tr("Projeto")) + " | Green Iris Interactive"; };
+    titulo();
+    addEventListener("idioma", titulo);
     if (!p) {
       pagina.append(el("div", { className: "dados" },
-        el("h1", {}, "Projeto não encontrado"),
-        el("p", { className: "resumo" }, "Esse endereço não leva a nenhum projeto. Volte para a lista e escolha outro.")));
+        el("h1", {}, trTexto("Projeto não encontrado")),
+        el("p", { className: "resumo" }, trTexto("Esse endereço não leva a nenhum projeto. Volte para a lista e escolha outro."))));
     } else {
-      document.title = p.titulo + " | Green Iris Interactive";
       const yt = (p.trailer || "").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
       pagina.append(
         capa(p, "larga").no,
         el("div", { className: "dados" }, meta(p), el("h1", {}, p.titulo), botoes(p.links)),
-        el("div", { className: "texto" }, ...(p.texto || []).map((t) => el("p", {}, t))));
-      if (yt) pagina.append(el("iframe", {
-        className: "trailer", title: "Trailer de " + p.titulo, allowFullscreen: true,
+        el("div", { className: "texto" }, ...(p.texto || []).map((t) => el("p", {}, trTexto(t)))));
+      if (yt) pagina.append(trAtributo("Trailer de {titulo}", el("iframe", {
+        className: "trailer", allowFullscreen: true,
         src: "https://www.youtube-nocookie.com/embed/" + yt[1]
-      }));
+      }), "title", { titulo: p.titulo }));
       if (p.imagens && p.imagens.length) pagina.append(el("div", { className: "prints" },
-        ...p.imagens.map((src, i) => el("img", { src, alt: `Imagem ${i + 1} de ${p.titulo}`, loading: "lazy" }))));
+        ...p.imagens.map((src, i) => trAtributo("Imagem {n} de {titulo}", el("img", { src, loading: "lazy" }), "alt", { n: i + 1, titulo: p.titulo }))));
     }
+  }
+
+  /* a tabela de exame de vista foi medida para o português: linha que passar da largura em outro idioma encolhe */
+  const tabela = document.querySelector(".tabela");
+  if (tabela) {
+    const caber = () => {
+      for (const li of tabela.children) {
+        li.style.removeProperty("--cabe");
+        const texto = document.createRange();
+        texto.selectNodeContents(li);
+        const sobra = tabela.clientWidth / texto.getBoundingClientRect().width;
+        if (sobra < 1) li.style.setProperty("--cabe", (sobra * 0.98).toFixed(3));
+      }
+    };
+    document.fonts.ready.then(caber);
+    addEventListener("idioma", () => { caber(); document.fonts.ready.then(caber); });
   }
 
   const faixa = document.getElementById("faixa");

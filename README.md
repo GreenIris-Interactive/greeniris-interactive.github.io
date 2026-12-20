@@ -20,6 +20,7 @@
 
 Este é o site da **Green Iris Interactive**. A página é uma viagem por uma caverna em pixel art: rolar leva a câmera para dentro da íris verde, o mouse funciona como lanterna e o clique solta uma onda de luz.
 
+- Seis idiomas: português, inglês, espanhol, russo, japonês e chinês simplificado
 - Modos escuro e claro
 - Som opcional, desligado no início
 - Versão mais quieta para quem pede menos movimento no sistema
@@ -43,6 +44,8 @@ Depois, abra http://localhost:8352.
 |---|---|
 | `index.html`, `projeto.html` | Páginas |
 | `estilo.css` | Visual dos modos escuro e claro |
+| `traducoes.js` | Lista de idiomas e todas as frases traduzidas |
+| `idiomas.js` | Escolha e troca do idioma |
 | `projetos.js` | Dados dos projetos e contato |
 | `site.js` | Monta os cartões, o contato e a troca de modo |
 | `iris.js` | Desenho da íris e dithering das imagens |

@@ -3,6 +3,7 @@
 
   Para adicionar um projeto: copie um bloco { ... }, e troque os textos.
   O primeiro da lista aparece grande no topo.
+  Escreva em português e ponha a tradução de cada texto no traducoes.js.
 
   id         vira o endereço da página: projeto.html?p=meu-jogo (sem espaço nem acento)
   cor        verde, ambar, azul ou violeta (cor da íris desenhada na capa)
