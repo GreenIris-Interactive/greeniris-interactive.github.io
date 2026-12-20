@@ -103,7 +103,7 @@ const TRADUCOES = {
   "Todos os meus projetos solo, num lugar só.": {
     "en": "All my solo projects, in one place.",
     "es": "Todos mis proyectos en solitario, en un solo lugar.",
-    "ru": "Все мои сольные проекты в одном месте.",
+    "ru": "Все мои личные проекты\u00a0— в одном месте.",
     "ja": "個人制作のプロジェクトを、すべてここに。",
     "zh-CN": "我的所有个人项目，尽在一处。"
   },
@@ -126,7 +126,7 @@ const TRADUCOES = {
   "Green Iris Interactive é a marca que junta tudo o que eu faço por conta própria. Tem jogo, mas não só jogo: se é projeto meu, entra aqui.": {
     "en": "Green Iris Interactive is the brand that brings together everything I make on my own. There are games, but not only games: if it's a project of mine, it belongs here.",
     "es": "Green Iris Interactive es la marca que reúne todo lo que hago por mi cuenta. Hay juegos, pero no solo juegos: si es un proyecto mío, tiene su lugar aquí.",
-    "ru": "Green Iris Interactive — это марка, которая объединяет всё, что я делаю самостоятельно. Здесь есть игры, но не только: если это мой проект, ему место здесь.",
+    "ru": "Green Iris Interactive — это бренд, который объединяет всё, что я делаю самостоятельно. Здесь есть игры, но не только: если это мой проект, ему место здесь.",
     "ja": "Green Iris Interactiveは、私が個人で作っているものすべてをまとめたブランドです。ゲームもありますが、ゲームだけではありません。私のプロジェクトなら、何でもここに並びます。",
     "zh-CN": "Green Iris Interactive 是一个汇集我所有个人创作的品牌。这里有游戏，但不只有游戏：只要是我的项目，都会放在这里。"
   },
@@ -170,7 +170,7 @@ const TRADUCOES = {
     "es": "Y lo que vaya surgiendo",
     "ru": "И всё, что ещё появится",
     "ja": "そして、これから生まれるもの",
-    "zh-CN": "以及未来的一切"
+    "zh-CN": "以及之后出现的其他内容"
   },
 
   /* ---- cartões e página de projeto ---- */
@@ -186,7 +186,7 @@ const TRADUCOES = {
     "es": "El resto de la información de este proyecto está censurada.",
     "ru": "Остальная информация об этом проекте засекречена.",
     "ja": "このプロジェクトのその他の情報は伏せられています。",
-    "zh-CN": "该项目的其他信息已被屏蔽。"
+    "zh-CN": "该项目的其他信息已被隐去。"
   },
   "Projeto": {
     "en": "Project",
