@@ -48,6 +48,7 @@ Depois, abra http://localhost:8352.
 | `idiomas.js` | Escolha e troca do idioma |
 | `projetos.js` | Dados dos projetos e contato |
 | `site.js` | Monta os cartões, o contato e a troca de modo |
+| `pisque.js` | Minijogo "Não pisque." e a marca da seção atual no menu |
 | `iris.js` | Desenho da íris e dithering das imagens |
 | `mistura.js`, `faiscas.js` | A caverna em WebGL e as faíscas |
 | `experiencia.js` | Rolagem, câmera, clique e som |

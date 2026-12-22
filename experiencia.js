@@ -23,11 +23,13 @@
   /* ---- faíscas: só na página inicial e para quem não pediu menos movimento ---- */
   const faiscas = m && !calmo && window.criarFaiscas ? criarFaiscas(tela) : null;
 
-  const espaco = faiscas && faiscas.temFrase ? 1.3 : 0;                                              /* alturas de tela reservadas para a frase */
+  const espaco = faiscas && faiscas.temFrase ? 0.9 : 0;                                              /* alturas de tela reservadas para a frase */
   if (espaco) raiz.style.setProperty("--frase", espaco * 100 + "svh");
 
   /* ---- roteiro: de onde até onde vai cada parte ---- */
   const abertura = document.querySelector(".abertura"), projetos = document.getElementById("projetos");
+  const SOBE = toque ? 45 : 0;                  /* metade da sobra de altura no celular: o olho fica no centro da tela */
+  if (m) tela.style.top = -SOBE + "px";
   let larg = 0, alt = 0, fimEntrada = 1, textos = [];
   function medir() {
     /* no celular a barra do navegador some ao rolar: sobra um pouco de altura para não abrir um vão */
@@ -63,8 +65,8 @@
       const r = roteiro(y);
       raiz.style.setProperty("--entrada", r.a.toFixed(3));
       const caixas = [];
-      for (const n of textos) { const q = n.getBoundingClientRect(); if (q.bottom > -40 && q.top < innerHeight + 40 && q.width) caixas.push([q.left, q.top, q.width, q.height]); }
-      m.quadro({ ...S, dt, px: V.x, py: V.y, textos: caixas, claro: !escuro(), ...r });
+      for (const n of textos) { const q = n.getBoundingClientRect(); if (q.bottom > -40 && q.top < innerHeight + 40 && q.width) caixas.push([q.left, q.top + SOBE, q.width, q.height]); }
+      m.quadro({ ...S, dt, px: V.x, py: V.y + SOBE, textos: caixas, claro: !escuro(), ...r });
       if (faiscas) faiscas.quadro({ dt, y, a: r.a, pupila: m.pupila, calma: r.calma, frase: espaco ? (y - fimEntrada) / (innerHeight * espaco) : 0, claro: !escuro() });
     }
     chegar();
@@ -102,7 +104,7 @@
   document.addEventListener("click", (e) => {
     if (e.target.closest("a, button, .idioma, iframe") || String(getSelection())) return;
     if (!calmo) {
-      if (m) m.explodir(e.clientX, e.clientY);
+      if (m) m.explodir(e.clientX, e.clientY + SOBE);
       dispatchEvent(new CustomEvent("onda", { detail: { x: e.clientX, y: e.clientY } }));
     }
     tocar(`toque-${1 + ((Math.random() * 3) | 0)}`, 0.9);
@@ -117,6 +119,7 @@
     a.volume = volume; vozes.add(a); a.onended = () => vozes.delete(a);
     a.play().catch(() => {});
   }
+  window.tocar = tocar;
   /* o ambiente tem 24 s; outro entra 4 s antes do fim, então nunca corta */
   const ambiente = () => { tocar("ambiente", 0.7); relogio = setTimeout(ambiente, 20000); };
   function rotulo() {

@@ -14,7 +14,7 @@ window.criarFaiscas = function (cena) {
   cena.after(tela);
 
   const suave = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const evitar = [...document.querySelectorAll("#projetos h2, .fala, .tabela, #contato > *, footer p")];
+  const evitar = [...document.querySelectorAll("#projetos h2, .arena, .fala, .tabela, #contato > *, footer p")];
   const TOTAL = innerWidth < 720 ? 120 : 280, PERTO = 0.1, FUNDO = 1;
   const sorte = () => Math.random() * 2 - 1;
   const pontos = Array.from({ length: TOTAL }, () => ({ x: sorte(), y: sorte(), z: PERTO + Math.random() * (FUNDO - PERTO), s: Math.random(), f: Math.random() * 6.28 }));

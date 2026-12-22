@@ -57,7 +57,9 @@
   addEventListener("idioma", aplicarTema);
 
   const contato = document.getElementById("lista-contato");
-  if (contato) contato.replaceWith(botoes(CONTATO));
+  if (contato) contato.replaceWith(el("ul", { className: "canais" }, ...CONTATO.map(({ nome, url }) =>
+    el("li", {}, el("a", { href: url, target: "_blank", rel: "noopener" },
+      el("span", { className: "canal" }, nome), el("span", { className: "onde" }, url.replace(/^(https?:\/\/(www\.)?|mailto:)|\/$/g, "")))))));
 
   const lista = document.getElementById("lista-projetos");
   if (lista) {
@@ -69,7 +71,7 @@
           c.no,
           el("div", { className: "dados" },
             el("h3", {}, p.titulo),
-            el("p", { className: "so-leitor" }, trTexto("As outras informações deste projeto estão censuradas.")),
+            el("p", { className: "sigilo" }, trTexto("As outras informações deste projeto estão censuradas.")),
             tarjas("curta", 34, 22),
             tarjas("", 88, 96, 61))));
         continue;

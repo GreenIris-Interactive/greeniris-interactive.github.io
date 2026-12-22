@@ -28,11 +28,15 @@
 </head>
 <body>
 <canvas id="cena" aria-hidden="true"></canvas>
-<header class="topo">
+<header class="topo fixo" id="topo">
+  <a class="marca" href="#inicio">Green Iris</a>
   <nav aria-label="Principal">
-    <a href="#projetos">Projetos</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#fale">Contato</a>
+    <div class="links">
+      <a href="#projetos">Projetos</a>
+      <a href="#pisque">Jogar</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </div>
     <div class="icones">
     <div class="idioma"><button id="idioma" class="icone" type="button" aria-expanded="false" aria-label="Idioma" title="Idioma">
       <svg viewBox="0 0 11 11" aria-hidden="true"><path fill-rule="evenodd" d="M3 0h5v1H3zM2 1h1v1H2zM8 1h1v1H8zM1 2h1v1H1zM9 2h1v1H9zM0 3h1v5H0zM10 3h1v5h-1zM1 8h1v1H1zM9 8h1v1H9zM2 9h1v1H2zM8 9h1v1H8zM3 10h5v1H3zM5 1h1v9H5zM1 5h4v1H1zM6 5h4v1H6zM4 1h1v1H4zM6 1h1v1H6zM3 2h1v7H3zM7 2h1v7H7zM4 9h1v1H4zM6 9h1v1H6z"/></svg>
@@ -48,7 +52,7 @@
   </nav>
 </header>
 <main>
-  <div class="abertura">
+  <div class="abertura" id="inicio">
     <div class="globo">
       <canvas id="olho" aria-hidden="true"></canvas>
     </div>
@@ -62,6 +66,18 @@
   <section id="projetos">
     <h2>Projetos</h2>
     <div id="lista-projetos"></div>
+  </section>
+
+  <section id="pisque">
+    <div class="fala">
+      <h2>Não pisque.</h2>
+      <p id="aviso" role="status"></p>
+      <dl class="placar">
+        <div><dt>Tempo</dt><dd id="tempo"></dd></div>
+        <div><dt>Recorde</dt><dd id="recorde"></dd></div>
+      </dl>
+    </div>
+    <div class="arena"><canvas id="jogo" tabindex="0" role="application" aria-label="Não pisque."></canvas><button id="jogar" class="botao" type="button"></button></div>
   </section>
 
   <section id="sobre" class="sobre">
@@ -86,6 +102,7 @@
 <script src="projetos.js"></script>
 <script src="iris.js"></script>
 <script src="site.js"></script>
+<script src="pisque.js"></script>
 <script src="mistura.js"></script>
 <script src="faiscas.js"></script>
 <script src="experiencia.js"></script>

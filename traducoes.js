@@ -122,6 +122,15 @@ const TRADUCOES = {
     "zh-CN": "别眨眼。"
   },
 
+  /* ---- minijogo ---- */
+  "Jogar": {"en": "Play", "es": "Jugar", "ru": "Играть", "ja": "プレイ", "zh-CN": "试玩"},
+  "Tempo": {"en": "Time", "es": "Tiempo", "ru": "Время", "ja": "タイム", "zh-CN": "时间"},
+  "Recorde": {"en": "Best", "es": "Récord", "ru": "Рекорд", "ja": "ベスト", "zh-CN": "最高纪录"},
+  "Começar": {"en": "Start", "es": "Empezar", "ru": "Начать", "ja": "スタート", "zh-CN": "开始"},
+  "De novo": {"en": "Again", "es": "Otra vez", "ru": "Ещё раз", "ja": "もう一度", "zh-CN": "再来一次"},
+  "Você piscou.": {"en": "You blinked.", "es": "Parpadeaste.", "ru": "Глаз моргнул.", "ja": "瞬きした。", "zh-CN": "你眨眼了。"},
+  "Toque nos ciscos antes que eles cheguem ao olho.": {"en": "Tap the specks before they reach the eye.", "es": "Toca las motas antes de que lleguen al ojo.", "ru": "Нажимайте на соринки, пока они не попали в глаз.", "ja": "ゴミが目に入る前にタップしよう。", "zh-CN": "在灰尘飞进眼睛之前点掉它们。"},
+
   /* ---- sobre ---- */
   "Green Iris Interactive é a marca que junta tudo o que eu faço por conta própria. Tem jogo, mas não só jogo: se é projeto meu, entra aqui.": {
     "en": "Green Iris Interactive is the brand that brings together everything I make on my own. There are games, but not only games: if it's a project of mine, it belongs here.",

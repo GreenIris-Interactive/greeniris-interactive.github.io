@@ -2,7 +2,7 @@
   Troca de idioma. Os textos e a lista de idiomas ficam no traducoes.js.
   Fica no <head>, depois do traducoes.js, para a página já nascer no idioma certo.
 
-  Sem escolha guardada, vale o IDIOMA_PADRAO, seja qual for o idioma do navegador.
+  Sem escolha guardada, vale o idioma do navegador; se o site não tiver esse idioma, o IDIOMA_PADRAO.
     tr("frase", { nome })                       devolve a frase no idioma atual
     trTexto("frase", { nome })                  texto para pôr na página; muda sozinho quando o idioma muda
     trAtributo("frase", no, "alt", { nome })    o mesmo para um atributo; devolve o nó
@@ -16,7 +16,13 @@
   function inicial() {
     let guardado = null;
     try { guardado = localStorage.getItem("idioma"); } catch {}
-    return codigos.includes(guardado) ? guardado : IDIOMA_PADRAO;
+    if (codigos.includes(guardado)) return guardado;
+    /* sem escolha guardada: o primeiro idioma do navegador que o site tiver */
+    for (const l of navigator.languages || []) {
+      const c = codigos.find((x) => x.split("-")[0] === l.split("-")[0]);
+      if (c) return c;
+    }
+    return IDIOMA_PADRAO;
   }
   let atual = raiz.lang = inicial();
 
